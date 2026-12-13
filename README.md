@@ -221,9 +221,9 @@ Environmental variables would need to be used to connect to the Cosmos DB, use w
 
 ### Example Requests and Responses
 
-| Request | Example Response
-| --- | --- |
-| `/api/current` | 
+*Request:* `/api/current`
+
+*Output:*
 ```json
 {
   "locations": [
@@ -245,30 +245,7 @@ Environmental variables would need to be used to connect to the Cosmos DB, use w
   ],
   "overallStatus": "Unsafe"
 }
-``` |
-| `http
-GET /api/history
-` | This is an example of one object included in the array that would be passed 
-```json
-[
-  {
-    "id": "dows-lake-2026-12-12T19:00:00Z",
-    "location": "dows-lake",
-    "timestamp": "2026-12-12T19:00:00Z",
-    "avgIceThickness": 34.12,
-    "minIceThickness": 32.15,
-    "maxIceThickness": 35.87,
-    "avgSurfaceTemperature": -4.52,
-    "minSurfaceTemperature": -5.87,
-    "maxSurfaceTemperature": -3.12,
-    "maxSnowAccumulation": 5.82,
-    "avgExternalTemperature": -6.23,
-    "readingCount": 30,
-    "safetyStatus": "Safe"
-  }
-]
 ```
-|
 
 ## Troubleshooting
 
