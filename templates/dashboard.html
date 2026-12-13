@@ -67,6 +67,32 @@
           {% endfor %}
         </div>
       </section>
+      <section class="panel" aria-labelledby="archive-heading">
+        <div class="panel-heading">
+          <h2 id="archive-heading">Historical Records — Last 24 Hours</h2>
+
+          <button id="load-archive">Load Historical Data</button>
+        </div>
+
+        <p id="archive-message" role="status"></p>
+
+        <div class="archive-table-container">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th scope="col">Timestamp (UTC)</th>
+                <th scope="col">Location</th>
+                <th scope="col">Avg. Ice (cm)</th>
+                <th scope="col">Avg. Surface Temp. (°C)</th>
+                <th scope="col">Max. Snow (cm)</th>
+                <th scope="col">Avg. Air Temp. (°C)</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="archive-table-body"></tbody>
+          </table>
+        </div>
+      </section>
       <footer>Rideau Canal · CST8916 <span>IoT Hub → Stream Analytics → Cosmos DB → Dashboard</span></footer>
     </main>
   </body>

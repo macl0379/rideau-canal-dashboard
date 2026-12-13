@@ -123,7 +123,35 @@ These steps are to configure the connection between the dashboard and the proces
 | Provisioned throughput | 400 RU/s |
 | Indexing policy | Default |
 
-3. Access and retrieve the connection variables and record as per the .envv.example file
+4. Create the Storage Account with the following settings
+
+| Setting | Value |
+| --- | --- |
+| Subscription | `YOUR_SUBSCRIPTION` |
+| Resource group | `YOUR_RESOURCE_GROUP` |
+| Storage account name | `YOUR_STORAGE_ACCOUNT` |
+| Region | Canada Central |
+| Preferred storage type | Azure Blob Storage |
+| Account type | General-purpose v2 |
+| Performance | Standard |
+| Redundancy | Locally redundant storage (LRS) |
+| Access tier | Hot |
+| Hierarchical namespace | Disabled |
+| Public network access | Enabled |
+| Storage account key access | Enabled |
+| Allow Blob anonymous access | Disabled |
+| Secure transfer required | Enabled |
+
+5. Create the container inside the Storage account with the following settings
+
+| Setting | Value |
+| --- | --- |
+| Container name | `historical-data` |
+| Anonymous access level | Private |
+| Encryption scope | Default |
+| Encryption scope override | Default |
+
+5. Access and retrieve the connection variables and record as per the .envv.example file
 
 | Environment Variable | Value |
 | --- | --- |
@@ -131,7 +159,55 @@ These steps are to configure the connection between the dashboard and the proces
 | `COSMOS_KEY` | `YOUR_COSMOS_KEY` |
 | `COSMOS_DATABASE` | `RideauCanalDB` |
 | `COSMOS_AGGREGATION_CONTAINER` | `SensorAggregations` |
+| `AZURE_STORAGE_CONNECTION_STRING` | `YOUR_CONNECTION_STRING` |
+| `ANALYTICS_CONTAINER` | `historical-data` |
 
+  ### Deployment to Azure App Service
+  
+  1. Create an Azure Web App with the following settings:
+  
+  | Setting | Value |
+  | --- | --- |
+  | Subscription | `YOUR_SUBSCRIPTION` |
+  | Resource group | `YOUR_RESOURCE_GROUP` |
+  | Name | `YOUR_WEB_APP` |
+  | Publish | Code |
+  | Runtime stack | Python 3.12 |
+  | Operating system | Linux |
+  | Region | Canada Central |
+  | App Service Plan | `YOUR_APP_SERVICE_PLAN` |
+  | Pricing plan | Free (F1), if available, otherwise Basic (B1) |
+  | Public network access | Enabled |
+  | Application Insights | Disabled |
+  
+  2. Once the resource has been deployed, find the Deployment center and connect to your forked github repository using these settings:
+  
+  | Setting | Value |
+  | --- | --- |
+  | Source | GitHub |
+  | Build provider | GitHub Actions |
+  | Organization | `YOUR_GITHUB_USERNAME` |
+  | Repository | `rideau-canal-dashboard` |
+  | Branch | `main` |
+  | Workflow option | Add a workflow |
+  | Authentication type | User-assigned identity |
+  | Subscription | `YOUR_SUBSCRIPTION` |
+  | Identity | Create new identity or select an existing identity |
+  
+  Then save the settings and ensure the deployment successed.
+  
+  ### Configuration settings
+  
+  Environmental variables would need to be used to connect to the Cosmos DB, use what values you recorded when creating the Cosmos DB:
+  
+  | Environment Variable | Value |
+  | --- | --- |
+  | `COSMOS_ENDPOINT` | `YOUR_COSMOS_ENDPOINT` |
+  | `COSMOS_KEY` | `YOUR_COSMOS_KEY` |
+  | `COSMOS_DATABASE` | `RideauCanalDB` |
+  | `COSMOS_AGGREGATION_CONTAINER` | `SensorAggregations` |
+  | `AZURE_STORAGE_CONNECTION_STRING` | `YOUR_CONNECTION_STRING` |
+  | `ANALYTICS_CONTAINER` | `historical-data` |
 
 ## API Endpoints
 
@@ -141,6 +217,7 @@ These steps are to configure the connection between the dashboard and the proces
 | GET | `/dashboard` | Returns the dashboard. |
 | GET | `/api/current` | Returns the most recent aggregated sensor readings for each location and the overall safety status. |
 | GET | `/api/history` | Returns the aggregated sensor readings from each location within the last hour. |
+| GET | `/api/archive` | Returns the aggregated sensor readings from each location stored in the `historical-data`. |
 
 ### Example Requests and Responses
 
@@ -193,59 +270,15 @@ GET /api/history
 ```
 |
 
-## Deployment to Azure App Service
 
-### Step-by-step deployment guide
 
-1. Create an Azure Web App with the following settings:
-
-| Setting | Value |
-| --- | --- |
-| Subscription | `YOUR_SUBSCRIPTION` |
-| Resource group | `YOUR_RESOURCE_GROUP` |
-| Name | `YOUR_WEB_APP` |
-| Publish | Code |
-| Runtime stack | Python 3.12 |
-| Operating system | Linux |
-| Region | Canada Central |
-| App Service Plan | `YOUR_APP_SERVICE_PLAN` |
-| Pricing plan | Free (F1), if available, otherwise Basic (B1) |
-| Public network access | Enabled |
-| Application Insights | Disabled |
-
-2. Once resource has been deployed, find the Deployment center and connect to your forked github repository using these settings:
-
-| Setting | Value |
-| --- | --- |
-| Source | GitHub |
-| Build provider | GitHub Actions |
-| Organization | `YOUR_GITHUB_USERNAME` |
-| Repository | `rideau-canal-dashboard` |
-| Branch | `main` |
-| Workflow option | Add a workflow |
-| Authentication type | User-assigned identity |
-| Subscription | `YOUR_SUBSCRIPTION` |
-| Identity | Create new identity or select an existing identity |
-
-Then save the settings and ensure the deployment successed.
-
-### Configuration settings
-
-Environmental variables would need to be used to connect to the Cosmos DB, use what values you recorded when creating the Cosmos DB:
-
-| Environment Variable | Value |
-| --- | --- |
-| `COSMOS_ENDPOINT` | `YOUR_COSMOS_ENDPOINT` |
-| `COSMOS_KEY` | `YOUR_COSMOS_KEY` |
-| `COSMOS_DATABASE` | `RideauCanalDB` |
-| `COSMOS_AGGREGATION_CONTAINER` | `SensorAggregations` |
 
 ## Troubleshooting
 
 Common issues and fixes when deploying an Azure Web App and connecting a Cosmos DB:
 
 - Ensure the correct Python is set as runtime
-- Ensure all environment variables are properly assigned for the Cosmos DB connection
+- Ensure all environment variables are properly assigned for the Cosmos DB connection and storage account
 - Ensure that the deployment of the repository has succeceded
 
 For this project, you also want to ensure that the sensor simulator is running and the Stream Analytics is taking data from the IoT hub and publishing it to the CosmosDB and container.

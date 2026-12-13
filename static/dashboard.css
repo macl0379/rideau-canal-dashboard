@@ -318,3 +318,35 @@ footer {
   .topbar { height: auto; flex-wrap: wrap; }
   footer { flex-wrap: wrap; }
 }
+
+.archive-table-container {
+  max-height: 500px;
+  overflow: auto;
+  margin-top: 20px;
+}
+
+.archive-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.archive-table th,
+.archive-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+
+#load-archive {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 14px;
+}

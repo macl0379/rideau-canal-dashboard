@@ -71,6 +71,67 @@ function renderHistory(rows) {
   });
 }
 
+async function loadArchive() {
+  const message = $("archive-message");
+
+  message.textContent = "Loading historical data...";
+
+  try {
+    const response = await fetch("/api/archive");
+
+    if (!response.ok) {
+      throw new Error("Unable to retrieve archived data");
+    }
+
+    const rows = await response.json();
+
+    renderArchive(rows);
+
+    message.textContent = `${rows.length} archived records retrieved.`;
+
+  } catch (error) {
+    message.textContent = "Unable to retrieve historical data.";
+    console.error(error);
+  }
+}
+
+function renderArchive(rows) {
+  const table = $("archive-table-body");
+
+  table.replaceChildren();
+
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+
+    const values = [
+      new Date(row.timestamp).toISOString(),
+      locations[row.location],
+      formatMetric(row.avgIceThickness, "cm"),
+      formatMetric(row.avgSurfaceTemperature, "°C"),
+      formatMetric(row.maxSnowAccumulation, "cm"),
+      formatMetric(row.avgExternalTemperature, "°C")
+    ];
+
+    for (const value of values) {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    }
+
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+
+    setStatus(badge, row.safetyStatus);
+
+    statusCell.appendChild(badge);
+    tr.appendChild(statusCell);
+
+    table.appendChild(tr);
+  }
+}
+
+$("load-archive").addEventListener("click", loadArchive);
+
 async function refresh() {
   try {
     const current = await fetch("/api/current", { cache: "no-store" });

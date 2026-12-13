@@ -1,8 +1,9 @@
 import os
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
-
 from azure.cosmos import CosmosClient
+import json
+from azure.storage.blob import BlobServiceClient
 
 LOCATIONS = ("dows-lake", "fifth-avenue", "nac")
 
@@ -29,7 +30,6 @@ def read_analytics(limit=1):
                     for row in documents)
     return rows
 
-
 def get_current():
     # Use the first (newest) record from each location.
     rows = {row["location"]: row for row in read_analytics()}
@@ -52,6 +52,45 @@ def get_current():
             break
 
     return {"locations": current, "overallStatus": overall}
+
+def get_archive():
+    service = BlobServiceClient.from_connection_string(
+        os.environ["AZURE_STORAGE_CONNECTION_STRING"]
+    )
+
+    container = service.get_container_client(
+        os.environ["ANALYTICS_CONTAINER"]
+    )
+
+    now = datetime.now(timezone.utc)
+    start = now - timedelta(hours=24)
+
+    prefixes = {
+    start.strftime("aggregations/%Y/%m/%d/"),
+    now.strftime("aggregations/%Y/%m/%d/")
+    }
+
+    rows = {}
+
+    for prefix in prefixes:
+        for blob in container.list_blobs(name_starts_with=prefix):
+            content = container.download_blob(
+                blob.name
+            ).readall().decode("utf-8")
+
+            for line in content.splitlines():
+                if line.strip():
+                    row = json.loads(line)
+                    timestamp = datetime.fromisoformat(row["timestamp"])
+
+                    if start <= timestamp <= now:
+                        rows[row["id"]] = row
+
+    return sorted(
+        rows.values(),
+        key=lambda row: row["timestamp"],
+        reverse=True
+    )
 
 
 def get_history():
