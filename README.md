@@ -162,52 +162,52 @@ These steps are to configure the connection between the dashboard and the proces
 | `AZURE_STORAGE_CONNECTION_STRING` | `YOUR_CONNECTION_STRING` |
 | `ANALYTICS_CONTAINER` | `historical-data` |
 
-  ### Deployment to Azure App Service
-  
-  1. Create an Azure Web App with the following settings:
-  
-  | Setting | Value |
-  | --- | --- |
-  | Subscription | `YOUR_SUBSCRIPTION` |
-  | Resource group | `YOUR_RESOURCE_GROUP` |
-  | Name | `YOUR_WEB_APP` |
-  | Publish | Code |
-  | Runtime stack | Python 3.12 |
-  | Operating system | Linux |
-  | Region | Canada Central |
-  | App Service Plan | `YOUR_APP_SERVICE_PLAN` |
-  | Pricing plan | Free (F1), if available, otherwise Basic (B1) |
-  | Public network access | Enabled |
-  | Application Insights | Disabled |
-  
-  2. Once the resource has been deployed, find the Deployment center and connect to your forked github repository using these settings:
-  
-  | Setting | Value |
-  | --- | --- |
-  | Source | GitHub |
-  | Build provider | GitHub Actions |
-  | Organization | `YOUR_GITHUB_USERNAME` |
-  | Repository | `rideau-canal-dashboard` |
-  | Branch | `main` |
-  | Workflow option | Add a workflow |
-  | Authentication type | User-assigned identity |
-  | Subscription | `YOUR_SUBSCRIPTION` |
-  | Identity | Create new identity or select an existing identity |
-  
-  Then save the settings and ensure the deployment successed.
-  
-  ### Configuration settings
-  
-  Environmental variables would need to be used to connect to the Cosmos DB, use what values you recorded when creating the Cosmos DB:
-  
-  | Environment Variable | Value |
-  | --- | --- |
-  | `COSMOS_ENDPOINT` | `YOUR_COSMOS_ENDPOINT` |
-  | `COSMOS_KEY` | `YOUR_COSMOS_KEY` |
-  | `COSMOS_DATABASE` | `RideauCanalDB` |
-  | `COSMOS_AGGREGATION_CONTAINER` | `SensorAggregations` |
-  | `AZURE_STORAGE_CONNECTION_STRING` | `YOUR_CONNECTION_STRING` |
-  | `ANALYTICS_CONTAINER` | `historical-data` |
+### Deployment to Azure App Service
+
+1. Create an Azure Web App with the following settings:
+
+| Setting | Value |
+| --- | --- |
+| Subscription | `YOUR_SUBSCRIPTION` |
+| Resource group | `YOUR_RESOURCE_GROUP` |
+| Name | `YOUR_WEB_APP` |
+| Publish | Code |
+| Runtime stack | Python 3.12 |
+| Operating system | Linux |
+| Region | Canada Central |
+| App Service Plan | `YOUR_APP_SERVICE_PLAN` |
+| Pricing plan | Free (F1), if available, otherwise Basic (B1) |
+| Public network access | Enabled |
+| Application Insights | Disabled |
+
+2. Once the resource has been deployed, find the Deployment center and connect to your forked github repository using these settings:
+
+| Setting | Value |
+| --- | --- |
+| Source | GitHub |
+| Build provider | GitHub Actions |
+| Organization | `YOUR_GITHUB_USERNAME` |
+| Repository | `rideau-canal-dashboard` |
+| Branch | `main` |
+| Workflow option | Add a workflow |
+| Authentication type | User-assigned identity |
+| Subscription | `YOUR_SUBSCRIPTION` |
+| Identity | Create new identity or select an existing identity |
+
+Then save the settings and ensure the deployment successed.
+
+### Configuration settings
+
+Environmental variables would need to be used to connect to the Cosmos DB, use what values you recorded when creating the Cosmos DB:
+
+| Environment Variable | Value |
+| --- | --- |
+| `COSMOS_ENDPOINT` | `YOUR_COSMOS_ENDPOINT` |
+| `COSMOS_KEY` | `YOUR_COSMOS_KEY` |
+| `COSMOS_DATABASE` | `RideauCanalDB` |
+| `COSMOS_AGGREGATION_CONTAINER` | `SensorAggregations` |
+| `AZURE_STORAGE_CONNECTION_STRING` | `YOUR_CONNECTION_STRING` |
+| `ANALYTICS_CONTAINER` | `historical-data` |
 
 ## API Endpoints
 
@@ -270,9 +270,6 @@ GET /api/history
 ```
 |
 
-
-
-
 ## Troubleshooting
 
 Common issues and fixes when deploying an Azure Web App and connecting a Cosmos DB:
@@ -287,6 +284,4 @@ One encouter I ran into was is calling on Chart.js through a CDN. I was calling 
 
 ## AI Disclosure
 
-ChatGPT was used to help modify code used originally in Assignment #2 and for querying any troubleshooting.
-
-T
+ChatGPT was used to help modify code used originally in Assignment #2 and for querying and troubleshooting.
